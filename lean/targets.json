@@ -24,6 +24,30 @@
           "value": "使最小度超过三分之一的稀疏半集成为可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+        "correspondence": {
+          "conclusion": "Every finite triangle-free graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+          "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+          "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected.",
+          "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+          "reviewer": "site-review-i-OqOTiGsMYV3uCnlIUBnW49xfmF4dFXbIVcsFNoMRY",
+          "scope": "The result combines maximal triangle-free structure, the Andrásfai theorem and the Vega bound.",
+          "source_statement": "Read the quoted clause in Section 1, page 1, Theorem 1.1 of the fixed edition."
+        },
+        "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+        "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected.",
+        "evidence": {
+          "audit_sha256": "e5a98bb0acdb1a175b4a43d850fb79f3304c1735f6bdd7aca3c49df5803c99e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4325d0a99a2708df811fca8c38b970d89ecdcc7e1cae6f24430b6383aa815c0c"
+        },
+        "nonvacuity": "The graph consisting of one edge has order two, minimum degree one and a one-vertex sparse half.",
+        "preparer": "site-publication-ac8496b8a4d6aaa0de9f2ef4c193c6f6938a7cbf",
+        "reviewer": "site-review-i-OqOTiGsMYV3uCnlIUBnW49xfmF4dFXbIVcsFNoMRY",
+        "source_sha256": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0",
+        "target_digest": "7be8406bef33890a17ffabcdaf15346c6e7a3900fd98fdafab501110b55076c2"
+      },
       "source": {
         "authors": [
           "César Bispo",
@@ -36,7 +60,7 @@
         "revision": "ac8496b8a4d6aaa0de9f2ef4c193c6f6938a7cbf",
         "sha256": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7be8406bef33890a17ffabcdaf15346c6e7a3900fd98fdafab501110b55076c2"
     }
   }
