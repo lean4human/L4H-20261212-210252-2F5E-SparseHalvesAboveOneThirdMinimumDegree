@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict bound is encoded by comparing the order with three times the degree. Equality is excluded in the source.",
+      "clause": "source-claim",
+      "conclusion": "The finite vertex subset has the floor half cardinality and its induced edge count is at most one fiftieth of the squared order.",
+      "definitions": "Degree is the cardinality of the neighbor set and the sparse condition counts undirected induced edges once.",
+      "dependencies": "The paper extends to a maximal triangle-free graph, applies the structure theorem, and uses the Andrásfai result and Theorem one point two.",
+      "hypotheses": "The graph must be triangle-free and the neighbor count of each vertex must exceed one third of the order.",
+      "nonvacuity": "A balanced complete bipartite graph of positive even order meets the strict degree bound.",
+      "quantifiers": "The statement ranges over every finite order and every simple graph on that order.",
+      "scope_and_credit": "The quantified conclusion is the full Theorem one point one of the assigned edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4325d0a99a2708df811fca8c38b970d89ecdcc7e1cae6f24430b6383aa815c0c",
+  "repository": "lean4human/L4H-20261212-210252-2F5E-SparseHalvesAboveOneThirdMinimumDegree",
+  "reviewer_operation": "site-review-i-OqOTiGsMYV3uCnlIUBnW49xfmF4dFXbIVcsFNoMRY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed edition location, frozen manuscript and exact Lean target were independently compared. Both byte digests and the actual clause strings match. The finite vertex subset has the floor half cardinality and its induced edge count is at most one fiftieth of the squared order. The quantified conclusion is the full Theorem one point one of the assigned edition. The source location is Section 1, page 1, Theorem 1.1. The graph must be triangle-free and the neighbor count of each vertex must exceed one third of the order.",
+  "source_digest": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0",
+  "target_id": "proposition"
+}

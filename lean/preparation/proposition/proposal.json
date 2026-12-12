@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "contains a sparse half",
+      "id": "source-claim",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.CliqueFree 3 →\n    OneThirdMinimumDegree G → HasSparseHalf G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ac8496b8a4d6aaa0de9f2ef4c193c6f6938a7cbf",
+  "reading": {
+    "en": {
+      "contribution": "The result combines maximal triangle-free structure, the Andrásfai theorem and the Vega bound.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "The result combines maximal triangle-free structure, the Andrásfai theorem and the Vega bound.",
+      "statement": "Every finite triangle-free graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+      "title": "Sparse halves above one third minimum degree"
+    },
+    "zh": {
+      "contribution": "形式化最小度超过三分之一的稀疏半集的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验最小度超过三分之一的稀疏半集。",
+      "statement": "有 $n$ 个顶点且最小度严格大于 $n/3$ 的有限无三角形图都有稀疏半集。",
+      "title": "最小度超过三分之一的稀疏半集"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F5E-SparseHalvesAboveOneThirdMinimumDegree",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "Every finite triangle-free graph of order $n$ and minimum degree greater than $n/3$ has a sparse half.",
+      "correspondence": "The Lean graph uses a finite vertex type and counts distinct edges in the induced graph. Base vertices and their deleted cases are represented directly.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-i-OqOTiGsMYV3uCnlIUBnW49xfmF4dFXbIVcsFNoMRY",
+      "scope": "The result combines maximal triangle-free structure, the Andrásfai theorem and the Vega bound.",
+      "source_statement": "Read the quoted clause in Section 1, page 1, Theorem 1.1 of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected.",
+    "nonvacuity": "The graph consisting of one edge has order two, minimum degree one and a one-vertex sparse half.",
+    "preparer": "site-publication-ac8496b8a4d6aaa0de9f2ef4c193c6f6938a7cbf",
+    "reviewer": "site-review-i-OqOTiGsMYV3uCnlIUBnW49xfmF4dFXbIVcsFNoMRY",
+    "source_sha256": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0",
+    "target_digest": "7be8406bef33890a17ffabcdaf15346c6e7a3900fd98fdafab501110b55076c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 1, page 1, Theorem 1.1",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "ac8496b8a4d6aaa0de9f2ef4c193c6f6938a7cbf",
+    "sha256": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0"
+  },
+  "source_digest": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0",
+  "sources": {
+    "README.md": {
+      "sha256": "6c3ad568023b53887b52f5fb46eb281f7155d8e830729f8e8e6b639ab9bfece0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HasSparseHalf {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ S : Finset (Fin n), S.card = n / 2 ∧\n    50 * (G.induce (↑S : Set (Fin n))).edgeSet.ncard ≤ n ^ 2\n\ndef OneThirdMinimumDegree {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ u, n < 3 * (G.neighborSet u).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.CliqueFree 3 →\n    OneThirdMinimumDegree G → HasSparseHalf G\n",
+    "state": "preparing",
+    "target_digest": "7be8406bef33890a17ffabcdaf15346c6e7a3900fd98fdafab501110b55076c2"
+  },
+  "target_id": "proposition"
+}
